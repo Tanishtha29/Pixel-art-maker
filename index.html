@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A premium pixel art maker inside your browser.">
+    <title>Pixel Art Maker Pro</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-wrapper">
+        <header class="app-header">
+            <h1 class="logo-text">Pixel<span class="highlight">Art</span>.</h1>
+            <p class="subtitle">Design beautiful 8-bit graphics in your browser</p>
+        </header>
+
+        <main class="main-content">
+            <aside class="sidebar tools-panel">
+                <div class="panel-section">
+                    <h2 class="section-title">Canvas Size</h2>
+                    <div class="dimensions-inputs">
+                        <div class="input-group">
+                            <label for="grid-width">Width</label>
+                            <input type="number" id="grid-width" value="16" min="1" max="64">
+                        </div>
+                        <div class="input-group">
+                            <label for="grid-height">Height</label>
+                            <input type="number" id="grid-height" value="16" min="1" max="64">
+                        </div>
+                    </div>
+                    <button id="generate-btn" class="btn primary-btn pulse-on-hover">Generate Grid</button>
+                </div>
+
+                <div class="panel-section">
+                    <h2 class="section-title">Brush Tools</h2>
+                    
+                    <div class="color-picker-container">
+                        <label for="color-picker" class="color-label">Active Color</label>
+                        <div class="color-input-wrapper">
+                            <input type="color" id="color-picker" value="#3b82f6">
+                            <span id="color-hex">#3b82f6</span>
+                        </div>
+                    </div>
+
+                    <div class="tool-actions">
+                        <button id="draw-btn" class="btn tool-btn active-tool">
+                            <span class="tool-icon">🖌️</span> Draw
+                        </button>
+                        <button id="erase-btn" class="btn tool-btn">
+                            <span class="tool-icon">🧽</span> Erase
+                        </button>
+                    </div>
+
+                    <div class="tool-actions compact-actions">
+                        <button id="fill-btn" class="btn tool-btn">
+                            <span class="tool-icon">🪣</span> Fill
+                        </button>
+                        <button id="undo-btn" class="btn tool-btn">
+                            <span class="tool-icon">↩️</span> Undo
+                        </button>
+                        <button id="redo-btn" class="btn tool-btn">
+                            <span class="tool-icon">↪️</span> Redo
+                        </button>
+                    </div>
+                </div>
+
+                <div class="panel-section">
+                    <h2 class="section-title">Save Artwork</h2>
+
+                    <div class="save-controls">
+                        <label class="color-label" for="project-name">Project Name</label>
+                        <input type="text" id="project-name" placeholder="My pixel art">
+                        <label class="color-label" for="saved-projects">Saved Projects</label>
+                        <select id="saved-projects"></select>
+                    </div>
+
+                    <div class="tool-actions compact-actions">
+                        <button id="save-btn" class="btn primary-btn">
+                            <span class="tool-icon">💾</span> Save
+                        </button>
+                        <button id="load-btn" class="btn tool-btn">
+                            <span class="tool-icon">📂</span> Load
+                        </button>
+                    </div>
+
+                    <div class="tool-actions compact-actions">
+                        <button id="delete-btn" class="btn tool-btn">
+                            <span class="tool-icon">🗑️</span> Delete
+                        </button>
+                        <button id="export-btn" class="btn tool-btn">
+                            <span class="tool-icon">⬇️</span> Export PNG
+                        </button>
+                    </div>
+                </div>
+
+                <div class="panel-section bottom-actions">
+                    <button id="clear-btn" class="btn danger-btn">
+                        <span class="tool-icon">♻️</span> Clear Canvas
+                    </button>
+                </div>
+            </aside>
+
+            <section class="canvas-panel">
+                <div id="canvas-wrapper">
+                    <!-- The grid will be generated here -->
+                    <div id="pixel-canvas"></div>
+                </div>
+                <div class="canvas-hints">
+                    <p>Tip: Click and drag to draw smoothly.</p>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
